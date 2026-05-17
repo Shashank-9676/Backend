@@ -4,12 +4,17 @@ import  'dotenv/config'
 import authRoute from "./routes/userRoute.js"
 import cors from "cors"
 import reviewRoute from "./routes/reviewRoute.js"
+import favouriteRoute from "./routes/favouriteRoute.js"
 const app = express()
 
 app.use(cors())
 app.use(express.json())
 
-const port = process.env.port
+app.use('/auth',authRoute)
+app.use('/movies/',reviewRoute)
+app.use('/favourites', favouriteRoute)
+
+const port = process.env.port || 3000
 const uri = process.env.mongo_uri
 
 async function main(){
@@ -24,6 +29,3 @@ async function main(){
     }
 }
 main()
-
-app.use('/auth',authRoute)
-app.use('/movies/',reviewRoute)

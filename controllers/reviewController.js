@@ -2,7 +2,7 @@ import { Review } from "../model/reviews.js";
 export const getReviews = async (req, res) => {
     const {id} = req.params
     try {
-        let response = await fetch(`https://www.omdbapi.com/?i=${id}&apikey=89882e4e`)
+        let response = await fetch(`https://www.omdbapi.com/?i=${id}&apikey=${process.env.api_key}`)
         response = await response.json()
         if(response.Response == "True") {
           const reviews = await Review.find({imdbID:id});

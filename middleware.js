@@ -15,6 +15,6 @@ export async function authenticate(req, res, next) {
         // console.log(req.user.name)
         next();
     } catch (error){
-        res.status(401).json({ message: "Invalid token" });
+        return res.status(401).json({ message: "Invalid token" });
     }
 }
